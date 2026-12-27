@@ -187,6 +187,10 @@ jobs:
           lake-package-directory: kernels/leancad
           auto-config: false
           use-github-cache: false
+      # the runner image's Rust can be weeks behind the stable release, which a kernel's crates may
+      # already need (truck-craft 0.1.2 needs 1.101, released two days before it was pinned)
+      - name: Update Rust
+        run: rustup update stable --no-self-update
       # the plan's `build` is space separated, so it is padded to match the whole name
       - name: Build the adapter
         if: >-
