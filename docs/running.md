@@ -99,7 +99,9 @@ install cadquery-ocp`) is wanted only for the triangles of the STEP files that t
 the viewer show. The cases are drawn by a Rust program, `harness/draw` (given case ids, or what
 they start with, `-- boolean/`, it draws only those; `cargo test --manifest-path
 harness/draw/Cargo.toml` runs its tests). The runners need their
-own toolchains: Rust, Python's pip and, for Aetheris, the .NET 10 SDK.
+own toolchains: Rust, Python's pip and, for Aetheris, the .NET 10 SDK. The Rust is the release
+pinned in `rust-toolchain.toml`, which rustup installs on first use, here and on GitHub. A kernel
+that needs a newer one raises it there, in a pull request; every Rust runner is then built with it.
 
 ## On GitHub
 
@@ -116,8 +118,8 @@ A push to `main` reruns only the cases its changes affect, on top of the last ru
 - a change of which kernel is the reference: every case is drawn again;
 - a deleted case: its rows are dropped from the results;
 - how a run is made, measured or graded (`harness/run.py`, `occt.py`, `stl.py`,
-  `step.py`, `suite.py`, `build.py`, and the measurers, `harness/mass/` and `harness/measure/`):
-  the whole suite runs;
+  `step.py`, `suite.py`, `build.py`, and the measurers, `harness/mass/` and `harness/measure/`),
+  or the Rust it is built with (`rust-toolchain.toml`): the whole suite runs;
 - `harness/draw/`: every case is drawn again;
 - anything else (the site, the docs, a kernel's display-only fields, such as its license):
   nothing runs, and the site is only rebuilt.

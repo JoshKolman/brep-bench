@@ -23,8 +23,8 @@ changed decides it:
 - how a parameterized case's probes and secret set are made (harness/params.py): every kernel
   runs every parameterized case again;
 - how a run is made, measured or graded (harness/run.py, occt.py, stl.py, step.py,
-  suite.py, build.py, and the measurers, harness/mass/ and harness/measure/): the whole suite runs
-  again;
+  suite.py, build.py, and the measurers, harness/mass/ and harness/measure/), or the Rust it is
+  built with (rust-toolchain.toml): the whole suite runs again;
 - anything else (the site, the drawings' code, the docs): nothing runs, the site is only made
   again. A change to harness/draw/ draws every case again.
 
@@ -46,7 +46,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from suite import ROOT, cases, implements, kernels  # noqa: E402
 
 WHOLE_SUITE = {"harness/run.py", "harness/occt.py",
-               "harness/stl.py", "harness/step.py", "harness/suite.py", "harness/build.py"}
+               "harness/stl.py", "harness/step.py", "harness/suite.py", "harness/build.py",
+               "rust-toolchain.toml"}
 # the measurers, of a STEP file's solid and of a run's cost (Rust): a change to either is a change
 # to how a run is measured
 MEASURER = ("harness/mass/src/", "harness/mass/Cargo.toml",

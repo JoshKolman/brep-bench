@@ -1,0 +1,6 @@
+# The Rust that every Rust runner and the harness's own programs are built with: rustup installs it
+# on first use. An exact release, so that a compiler changes only here, by a pull request; merging
+# one runs the whole suite again (harness/changed.py). It must be at least what each kernel's
+# crates need.
+[toolchain]
+channel = "1.101.0"

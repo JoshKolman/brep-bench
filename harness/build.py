@@ -4,8 +4,8 @@
     python3 harness/build.py                 # all
     python3 harness/build.py arris vcad      # these
 
-A runner that fails to build is reported and left out; the others still build. Standard library
-only.
+A runner that fails to build is reported and left out; the others still build, and the exit status
+is then 1. Standard library only.
 """
 import json
 import os
@@ -27,7 +27,7 @@ def main():
         if subprocess.run(a["build"], cwd=ROOT).returncode != 0:
             failed.append(a["name"])
     if failed:
-        print(f"failed to build: {', '.join(failed)}")
+        sys.exit(f"failed to build: {', '.join(failed)}")
 
 
 if __name__ == "__main__":
